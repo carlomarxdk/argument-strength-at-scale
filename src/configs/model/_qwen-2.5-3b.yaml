@@ -1,0 +1,8 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _qwen-2.5-3b
+model: Qwen/Qwen2.5-3B-Instruct
+layers: []
+instruct: True

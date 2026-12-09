@@ -1,0 +1,171 @@
+[project]
+name = "argument-strength-at-scale"
+version = "0.1.0"
+description = "Code and analysis for the paper on probability and relevance in LLM scoring."
+readme = "README.md"
+requires-python = ">=3.12"
+# Core = what src/ needs to score statements with an LLM.
+# Analysis-only packages are in the `analysis` dependency group below.
+dependencies = [
+    "datasets>=4.0.0",
+    "hydra-core>=1.3.2",
+    "pandas>=2.0",
+    "numpy>=2.0",
+    "omegaconf",
+    "polars>=1.38.0",
+    "scipy",
+    "tqdm>=4.67.0",
+    "transformers>=5.0.0",
+]
+
+# torch is environment-specific — select one at sync time
+[project.optional-dependencies]
+cpu   = ["torch==2.6.0", "torchvision"]
+cu126 = ["torch==2.6.0", "torchvision"]
+cu130 = ["torch>=2.11",  "torchvision", "accelerate"]
+
+[tool.uv]
+conflicts = [
+    [{ extra = "cpu" }, { extra = "cu126" }, { extra = "cu130" }],
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", extra = "cu130" },
+    { index = "pytorch-cu126", extra = "cu126" },
+    { index = "pypi",          extra = "cpu" },
+]
+torchvision = [
+    { index = "pytorch-cu130", extra = "cu130" },
+    { index = "pytorch-cu126", extra = "cu126" },
+    { index = "pypi",          extra = "cpu" },
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "ruff>=0.9.0",
+    "pyright>=1.1.408",
+    "types-tqdm",
+    "types-PyYAML",
+    "pytest>=9.0.2",
+]
+# Notebooks / plotting / statistics. Install with:
+#   uv sync --extra cpu --group analysis
+analysis = [
+    "matplotlib>=3.9",
+    "ipykernel",
+    "scikit-learn>=1.8.0",
+    "dcor>=0.7",
+    "rpy2>=3.6.4",
+]
+
+[tool.ruff]
+line-length = 88
+exclude = [
+    "*.ipynb",
+    "notebooks/",
+]
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings — catches things like trailing whitespace
+    "I",    # isort
+    "N",    # pep8 naming
+    "UP",   # pyupgrade
+    "ANN",  # annotations
+    "B",    # likely bugs
+    "RUF",  # ruff-specific
+    "C4",   # comprehension/dict/list misuse — catches e.g. list(x for x in y)
+    "SIM",  # simplification — catches redundant conditions, unnecessary passes
+    "PTH",  # pathlib — you're already using Path, this enforces consistency
+    "RET",  # return practices — catches implicit returns, unnecessary elses
+    "NPY",  # numpy-specific — directly relevant
+    "ISC",  # implicit string concatenation — catches accidental joins
+    "TC",   # TYPE_CHECKING block — relevant since you have heavy type annotations
+    "LOG",  # Checks for issues using the standard library logging module.
+    "G",    # Better usage of built-in logging
+    "PLC",  # pylint convention
+    "PLE",  # pylint error — these are high signal
+    "PLW",  # pylint warning
+]
+
+ignore = [
+    "ANN401",  # disallows Any — too strict for HF model types
+    "E501",    # line length — handled by ruff-format
+    "N806",    # variable in function should be lowercase
+    "ANN204",  # missing return type
+    "ANN202",  # missing return type for classmethod
+    "ANN001",  # missing type annotation for function argument
+    "E712",    # comparison to True/False
+    "ISC001",  # implicit string concat on one line — conflicts with ruff-format
+    "G004",    # f-string in logging — common pattern
+    "PLC0415", # imports not at top level — needed for TYPE_CHECKING blocks
+    "PLR2004", # magic value comparisons — too strict for research code
+    "PLR0913", # too many arguments — common in model/experiment constructors
+    "SIM108",  # ternary operator — sometimes less readable than if/else
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+split-on-trailing-comma = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ruff.lint.per-file-ignores]
+"src/run.py"      = ["ANN"]
+"tests/*"         = ["ANN", "N"]
+"notebooks/*"     = ["ANN", "E402", "F401", "T201"]  # E402=module imports, F401=unused, T201=print
+"**/__init__.py"  = ["F401"]  # re-exports are intentional
+
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+
+# Mirrors what you had in mypy
+strictParameterNoneCheck = true     
+reportReturnType = true              
+reportUnusedImport = true
+
+# Too noisy with torch/HF/numpy
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportPrivateImportUsage = false     
+reportMissingImports = false
+reportMissingModuleSource = false
+
+# Per-module overrides for libraries without stubs
+executionEnvironments = []
+
+[[tool.pyright.defineConstant]]
+TYPE_CHECKING = false

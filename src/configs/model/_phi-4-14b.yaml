@@ -1,0 +1,12 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _phi-4-14b
+model: microsoft/phi-4
+layers: []
+instruct: True
+dtype: bfloat16
+
+
+

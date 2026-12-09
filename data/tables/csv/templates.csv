@@ -1,0 +1,17 @@
+Relation,Template for P(Y|X),Template for P(X|Y) and P(X|¬Y),Distinct | X,Distinct | Y,Distinct | |S|
+author,This author wrote <X>.,This book was written by <Y>.,254,135,50
+capital,This city is the capital of <X>.,This place has the capital <Y>.,178,107,50
+capital of,This country has the capital <X>.,This city is the capital of <Y>.,133,85,50
+color,This color is the color of <X>.,This object is <Y>.,26,4,3
+composer,This composer composed <X>.,This composition was composed by <Y>.,251,129,50
+country,This country contains <X>.,This place is located in <Y>.,84,28,27
+director,This director directed <X>.,This film was directed by <Y>.,265,133,50
+father,This father is the father of <X>.,This person has the father <Y>.,201,118,50
+genre,This genre describes <X>.,This work belongs to the genre of <Y>.,247,80,50
+mother,This mother is the mother of <X>.,This person has the mother <Y>.,123,87,50
+occupation,This occupation is held by <X>.,This person works as <Y>.,154,44,43
+place of birth,This place is the birthplace of <X>.,This person was born in <Y>.,207,128,50
+producer,This producer produced <X>.,This film was produced by <Y>.,261,133,50
+religion,This religion is practiced by <X>.,This person practices <Y>.,128,36,35
+screenwriter,This screenwriter wrote the screenplay for <X>.,This film was written by <Y>.,263,133,50
+sport,This sport is played by <X>.,This athlete plays <Y>.,143,30,29

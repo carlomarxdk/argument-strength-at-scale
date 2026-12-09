@@ -1,0 +1,8 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _olmo-2-7b
+model: allenai/OLMo-2-1124-7B-Instruct
+layers: []
+instruct: True

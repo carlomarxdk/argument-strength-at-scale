@@ -1,0 +1,9 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _smol-360m
+model: HuggingFaceTB/SmolLM2-360M-Instruct
+layers: []
+instruct: True
+dtype: bfloat16

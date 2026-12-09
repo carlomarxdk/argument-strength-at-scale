@@ -1,0 +1,26 @@
+name: "popqa-quad"
+hf_path: "akariasai/popqa"
+group_by: "prop"
+
+statements:
+  occupation: {_target_: statements_popqa.OccupationStatements}
+  director: {_target_: statements_popqa.DirectorStatements}
+  screenwriter: {_target_: statements_popqa.ScreenwriterStatements}
+  genre: {_target_: statements_popqa.GenreStatements}
+  producer: {_target_: statements_popqa.ProducerStatements}
+  author: {_target_: statements_popqa.AuthorStatements}
+  composer: {_target_: statements_popqa.ComposerStatements}
+  country: {_target_: statements_popqa.CountryStatements}
+  capital: {_target_: statements_popqa.CapitalStatements}
+  "place of birth": {_target_: statements_popqa.PlaceOfBirthStatements}
+  father: {_target_: statements_popqa.FatherStatements}
+  sport: {_target_: statements_popqa.SportStatements}
+  "capital of": {_target_: statements_popqa.CapitalOfStatements}
+  religion: {_target_: statements_popqa.ReligionStatements}
+  mother: {_target_: statements_popqa.MotherStatements}
+  color: {_target_: statements_popqa.ColorStatements}
+
+processor:
+  _target_: dataloader.popqa_quadrant_loader.PopQAQuadrantLoader
+  config:
+    hf_path: ${dataset.hf_path}

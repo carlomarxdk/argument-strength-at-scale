@@ -1,0 +1,31 @@
+# activations.yaml
+hydra:
+  run:
+    dir: data/hydra_logs/${model.name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+defaults:
+  - model: _llama-3.2-3b
+  - dataset: "popqa-quad"
+  - formatter: "jeopardy"
+  - _self_
+
+version: "0.2.0"
+backend: "hf"
+run_on_cluster: false
+
+device: "mps"
+max_statements: null
+splits: null  # use all available splits
+
+# These are more or less fixed
+output_dir: "data/outputs/v${version}/${model.name}/${backend}/${formatter.name}/${dataset.name}"
+cache_dir: "data/cache/v${version}/${model.name}/${backend}/${formatter.name}/${dataset.name}"
+num_samples: 50
+batch_size: 25
+random_seed: 723522
+
+misc:
+  sanity_check: false # if true, only use a small subset of the data for quick testing
+  sc_num_samples: 10 # used if sanity_check is true
+  sc_max_statements: 5 # used if sanity_check is true
+  log_rate: 150 # how often to log progress (in steps)

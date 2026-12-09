@@ -1,0 +1,4 @@
+Bins,N (B),N_lang (B),Models
+Small,0.13–1.71,0.10–1.61,"Gemma-3-270M, SmolLM2-135M, SmolLM2-360M, Qwen-2.5-0.5B, Gemma-3-1B, Llama-3.2-1B, OLMo-2-1B, Qwen-2.5-1.5B, SmolLM2-1.7B"
+Medium,3.09–12.19,2.77–10.76,"Qwen-2.5-3B, Llama-3.2-3B, Gemma-3-4B, Phi-4-3.8B, Phi-3.5-3.8B, OLMo-2-7B, Qwen-2.5-7B, Llama-3.1-8B, Gemma-3-12B"
+Large,13.72–72.71,12.69–70.21,"OLMo-2-13B, Qwen-2.5-14B, Phi-3-14B, Phi-4-14B, Gemma-3-27B, OLMo-2-32B, Qwen-2.5-32B, Llama-3.3-70B, Qwen-2.5-72B"

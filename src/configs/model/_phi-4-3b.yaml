@@ -1,0 +1,9 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _phi-4-3b
+model: microsoft/Phi-4-mini-instruct
+layers: []
+instruct: True
+dtype: bfloat16

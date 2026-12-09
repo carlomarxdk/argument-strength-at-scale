@@ -1,0 +1,9 @@
+defaults:
+  - base_gemma
+  - _self_
+
+name: _gemma-3-4b
+model: google/gemma-3-4b-it
+dtype: float32
+layers: []
+instruct: True

@@ -1,0 +1,9 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _smol-135m
+model: HuggingFaceTB/SmolLM2-135M-Instruct
+layers: []
+instruct: True
+dtype: bfloat16

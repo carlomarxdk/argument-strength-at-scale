@@ -1,0 +1,9 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _qwen-2.5-14b
+model: Qwen/Qwen2.5-14B-Instruct
+layers: []
+instruct: True
+dtype: bfloat16

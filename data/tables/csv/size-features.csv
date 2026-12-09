@@ -1,0 +1,4 @@
+Model,Language-only parameter N slope | Estimate [95% CI],Language-only parameter N slope | p-val,Language-only parameter N slope | df,Language-only parameter N slope | p_CR2-val,Language-only parameter N slope | df_CR2,Feature coefficient | Estimate [95% CI],Feature coefficient | p-val,Feature coefficient | df,Feature coefficient | p_CR2-val,Feature coefficient | df_CR2
+log_{10} N,"+0.164 [+0.134, +0.195]",3.7e-11,25,2.4e-5,3.7,—,—,—,—,—
+log_{10} N + log_{10}|V|,"+0.164 [+0.138, +0.190]",2.1e-12,24,7.4e-5,3.6,"+0.040 [+0.014, +0.067]",0.004,24,0.208,1.6
+log_{10} N + log_{10}(d_model/n_layer),"+0.153 [+0.112, +0.195]",6.6e-8,24,0.002,3.0,"+0.014 [-0.021, +0.050]",0.408,24,0.307,3.3

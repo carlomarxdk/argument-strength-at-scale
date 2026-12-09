@@ -1,0 +1,9 @@
+defaults:
+  - base_llama
+  - _self_
+
+name: _olmo-2-32b
+model: allenai/OLMo-2-0325-32B-Instruct
+layers: []
+instruct: True
+dtype: bfloat16
