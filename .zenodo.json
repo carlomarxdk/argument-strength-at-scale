@@ -33,7 +33,12 @@
       "relation": "isSupplementTo", 
       "resource_type": "publication-preprint",
       "scheme": "doi"
-      
+    },
+    {
+      "identifier": "Q142431689",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "wikidata"
     }
   ],
   "keywords": [
