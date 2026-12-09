@@ -1,5 +1,5 @@
 # Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991229.svg)](https://doi.org/10.5281/zenodo.24991229)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.12407-8140DC.svg)](https://doi.org/10.48550/arXiv.2612.12407)
 
 
@@ -109,6 +109,15 @@ uv run pytest
 
 ## Citation
 ```bibtex
+@misc{savcisens2026argument
+      title={Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models}, 
+      author={Germans Savcisens and Branden Fitelson and Tina Eliassi-Rad},
+      year={2026},
+      eprint={2612.12407},
+      archivePrefix={arXiv},
+      url={https://arxiv.org/abs/2612.12407},
+      doi={10.48550/arXiv.2612.12407}
+}
 ```
 
 
