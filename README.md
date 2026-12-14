@@ -1,7 +1,7 @@
 # Argument Strength at Scale: Bayesian Relevance vs. Conditional Probability in Large Language Models
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991229.svg)](https://doi.org/10.5281/zenodo.24991229)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.12407-8140DC.svg)](https://doi.org/10.48550/arXiv.2612.12407)
-
+[![Demo](https://img.shields.io/badge/Demo-Interactive_explainer-2ea44f?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik04IDV2MTRsMTEtN3oiLz48L3N2Zz4=)](https://savcisens.com/argstr)
 
 ![Abstract Pipeline](./misc/relevance-flow.png)
 
